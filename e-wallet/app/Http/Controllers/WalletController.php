@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class WalletController extends Controller
 {
@@ -66,7 +67,11 @@ class WalletController extends Controller
             $senderWallet = $wallets[$request->user()->id] ?? null;
             $receiverWallet = $wallets[$recipient->id] ?? null;
             if (!$senderWallet || !$receiverWallet) abort(422, 'A wallet could not be found.');
-            if ($senderWallet->balance_cents < $cents) abort(422, 'Insufficient wallet balance.');
+            if ($senderWallet->balance_cents < $cents) {
+                throw ValidationException::withMessages([
+                    'amount' => 'Insufficient wallet balance. Please deposit money or enter a smaller amount.',
+                ]);
+            }
             $senderWallet->decrement('balance_cents', $cents);
             $receiverWallet->increment('balance_cents', $cents);
             $reference = (string) Str::uuid();

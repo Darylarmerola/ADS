@@ -22,7 +22,10 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'username' => ['required', 'alpha_dash', 'min:3', 'max:30', 'unique:users'],
             'email' => ['required', 'email', 'max:150', 'unique:users'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'gender' => ['required', 'in:Male,Female,Other,Prefer not to say'],
+            'age' => ['required', 'integer', 'min:13', 'max:120'],
+            'phone' => ['required', 'regex:/^09[0-9]{9}$/', 'unique:users,phone'],
+            'password' => ['required','confirmed','min:8','regex:/[A-Z]/','regex:/[a-z]/','regex:/[0-9]/','regex:/[^A-Za-z0-9]/',],
         ]);
 
         // Create the user and empty wallet together, or roll both back on failure.

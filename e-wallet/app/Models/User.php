@@ -12,10 +12,38 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'username', 'email', 'phone', 'password', 'role'];
-    protected $hidden = ['password', 'remember_token'];
-    protected function casts(): array { return ['email_verified_at' => 'datetime', 'password' => 'hashed']; }
+    protected $fillable = [
+        'name',
+        'username',
+        'email',
+        'phone',
+        'gender',
+        'age',
+        'password',
+        'role',
+    ];
 
-    public function wallet(): HasOne { return $this->hasOne(Wallet::class); }
-    public function transactions(): HasMany { return $this->hasMany(Transaction::class); }
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'age' => 'integer',
+        ];
+    }
+
+    public function wallet(): HasOne
+    {
+        return $this->hasOne(Wallet::class);
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

@@ -1,19 +1,31 @@
 @extends('layouts.app')
-@section('title','My profile')
+@section('title','Edit profile')
 @section('content')
-<div class="card" style="max-width:650px"><h1>My information</h1><p class="muted">Update your account details.</p>
+<div class="card" style="max-width:1000px"><h1>Edit Profile</h1><p class="muted">Update your account details.</p>
 <form method="POST" action="{{ route('profile.update') }}">
-    @csrf 
+    @csrf
     @method('PUT')
     <label>Full name</label>
-        <input name="name" value="{{ old('name',$user->name) }}" required>
+    <input name="name" value="{{ old('name',$user->name) }}" required>
     <label>Username</label>
-        <input name="username" value="{{ old('username',$user->username) }}" required>
+    <input name="username" value="{{ old('username',$user->username) }}" required>
     <label>Email</label>
-        <input type="email" name="email" value="{{ old('email',$user->email) }}" required>
+    <input type="email" name="email" value="{{ old('email',$user->email) }}" required>
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="">Select gender</option>
+        @foreach(['Male','Female','Other','Prefer not to say'] as $gender)
+        <option value="{{ $gender }}" @selected(old('gender',$user->gender) === $gender)>{{ $gender }}</option>
+        @endforeach
+    </select>
+    <label>Age</label>
+    <input type="number" name="age" min="13" max="120" value="{{ old('age',$user->age) }}" required>
     <label>Phone number</label>
-        <input name="phone" value="{{ old('phone',$user->phone) }}">
-    <div class="actions"><button type="submit">Save changes</button></div>
+    <input type="tel" name="phone" value="{{ old('phone',$user->phone) }}"  pattern="09[0-9]{9}" maxlength="11" inputmode="numeric" required>
+    <div class="actions">
+        <button type="submit">Save changes</button>
+        <a class="btn secondary" href="{{ route('profile') }}">Cancel</a>
+    </div>
 </form>
-<hr style="border:0;border-top:1px solid #e5eaf2;margin:22px 0"><p><strong>Account role:</strong> {{ ucfirst($user->role) }}</p><p><strong>Member since:</strong> {{ $user->created_at->format('F d, Y') }}</p></div>
+</div>
 @endsection

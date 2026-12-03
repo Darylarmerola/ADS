@@ -27,10 +27,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/transactions', [WalletController::class, 'transactions'])->name('transactions');
     Route::delete('/transactions/{transaction}', [WalletController::class, 'destroyTransaction'])->name('transactions.destroy');
     Route::get('/qr', [WalletController::class, 'qr'])->name('qr');
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/payment-methods', [WalletController::class, 'paymentMethods'])->name('payment-methods');
 
     // Admin-only pages are checked again inside the controller.
     Route::get('/admin', [AdminController::class, 'index'])->name('admin')->middleware('can:admin');
+    Route::get('/admin/users/{user}/edit', [AdminController::class, 'editUser'])->name('admin.users.edit')->middleware('can:admin');
+    Route::put('/admin/users/{user}', [AdminController::class, 'updateUser'])->name('admin.users.update')->middleware('can:admin');
+    Route::delete('/admin/users/{user}', [AdminController::class, 'destroyUser'])->name('admin.users.destroy')->middleware('can:admin');
 });

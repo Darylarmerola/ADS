@@ -1,0 +1,5 @@
+IMPORTANT: This is an application source bundle to copy into a fresh Laravel 12 project, not a complete Laravel installation. It intentionally does not include vendor/, node_modules/, .env, or framework bootstrap files.
+
+Before migrating, confirm that your default Laravel users table migration exists. The included migration adds username, phone, and role columns to that table.
+
+For a fresh app, make sure app/Providers/AppServiceProvider.php is registered in bootstrap/providers.php (Laravel 12 default projects normally register it there).
